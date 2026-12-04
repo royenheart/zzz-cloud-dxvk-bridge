@@ -45,13 +45,15 @@ Verified end-to-end (live 1080p HEVC stream + 5/5 GPU HLSL harness) against the 
 
 ## Key Verified Benchmarks (1920x1080 HEVC)
 
+![Live 1080p HEVC Cloud ZZZ Screenshot with Measured Telemetry](docs/images/live_1080p_hevc_telemetry.png)
+
 Measured on Linux x86_64 with NVIDIA RTX 2060 (DXVK 2.7.1 / Vulkan) and Wine 11.23 wow64; full methodology and breakdown in [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md):
 
 | Benchmark | Workload | Measured Result |
 | --- | --- | --- |
 | End-to-End GPU Harness (`run_hevc_harness.sh`) | 20-frame 1080p HEVC Annex-B -> NV12 upload -> HLSL NV12->RGBA Pixel Shader -> RTV readback | **224–301 FPS** steady-state, pixel-accurate 4-quadrant colors, 5/5 assertions PASS |
-| Lock-Free Bridge Telemetry (`ZZZ_BRIDGE_FPS_STATS=1`) | Per-frame receive cadence in `avcodec_bridge.c` (out-of-lock `qsort` + reporting) | **avg 228.2 FPS / p50 315.1 FPS / p95 slow tail 106.3 FPS** |
-| Live Cloud ZZZ Stream (`Xvfb :99`, 60 Hz) | 10-minute continuous 1080p HEVC session in New Eridu | **14,400+ frames delivered**, zero crashes, zero color corruption |
+| Lock-Free Bridge Telemetry (`ZZZ_BRIDGE_FPS_STATS=1`, Harness) | Per-frame receive cadence in `avcodec_bridge.c` (out-of-lock `qsort` + reporting) | **avg 228.2–235.2 FPS / p50 311.0–315.1 FPS / p95 slow tail 106.3–120.6 FPS** |
+| Live Cloud ZZZ Stream (`Xvfb :99`, 60 Hz, 11 min) | Continuous 1080p HEVC New Eridu session (`660.3 s`, 131 × 5s cadence windows) | **19,172 frames delivered**, **avg 29.03 FPS / p50 23.10 / p95 tail 17.90** (in-game steady `30–38.6 FPS` under cloud-throttled network), zero crashes |
 | X11 Frame Capture (`XGetImage` over UNIX socket) | 1920x1080 capture from `Xvfb :99` | **avg 7.99 ms / p50 7.85 ms / p95 8.32 ms (125.2 FPS)** |
 
 ## Prerequisites

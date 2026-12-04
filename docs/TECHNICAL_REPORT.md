@@ -104,14 +104,16 @@ To verify correctness and throughput independently of cloud server queues, `run_
 | Baseline Harness (`run_hevc_harness.sh`) | **5 / 5 PASS** | **224–301 FPS** | Full HEVC decode + NV12 upload + HLSL shader + staging readback |
 | Telemetry Enabled (`ZZZ_BRIDGE_FPS_STATS=1`) | **5 / 5 PASS** | **avg 228.2 FPS · p50 315.1 FPS · p95 slow tail 106.3 FPS** | Out-of-lock `qsort` + `fprintf`; zero contention regression |
 
-### 4.2 End-to-End Headless Pipeline Latency Breakdown
+### 4.2 End-to-End Live Cloud Stream & Headless Pipeline Breakdown
 
-Combining the video bridge with live headless `Xvfb :99` capture (`XGetImage` over `/tmp/.X11-unix/X99`) demonstrates that neither video decode nor frame capture limits real-time 60 FPS operation:
+![Live 1080p HEVC Cloud ZZZ Session with Bridge FPS Telemetry](images/live_1080p_hevc_telemetry.png)
+
+During an **11-minute continuous live Cloud ZZZ (`3.4.0.6482`) session (`660.3 s`, 131 rolling 5-second windows)** inside New Eridu with `ZZZ_BRIDGE_FPS_STATS=1` enabled, `avcodec_bridge.c` delivered **19,172 consecutive 1920x1080 HEVC frames** with zero crashes or color corruption (**overall avg 29.03 FPS**, window median **p50 23.10 FPS**, median **p95 slow tail 17.90 FPS**, reaching **30–38.6 FPS** in-game steady state while cloud delivery was network-throttled). Combining the bridge with headless `Xvfb :99` capture confirms neither decode nor capture limits real-time operation:
 
 | Pipeline Stage | Resolution / Workload | Mean Latency | Equivalent Rate | Share of 60 FPS Budget (16.67 ms) |
 | --- | --- | --- | --- | --- |
-| HEVC Decode + DXVK NV12 Upload + HLSL Render | 1920x1080 (20-frame harness) | **3.3–4.5 ms** | **224–301 FPS** | 20–27% |
-| Live Cloud ZZZ Stream Delivery | 1920x1080, 10-min New Eridu run | — | **14,400+ frames (zero drops/crashes)** | Real-time sustained |
+| HEVC Decode + DXVK NV12 Upload + HLSL Render | 1920x1080 (20-frame harness) | **3.3–4.5 ms** | **224–301 FPS** (telemetry `avg 228.2–235.2 FPS`) | 20–27% |
+| Live Cloud ZZZ Stream Delivery (`ZZZ_BRIDGE_FPS_STATS=1`) | 1920x1080, 11-min New Eridu run (`660.3 s`, 131 windows) | **34.4 ms** (cloud-paced) | **19,172 frames · avg 29.03 / p50 23.10 / p95 17.90 FPS** | Cloud-limited (~8× local decode headroom) |
 | Headless X11 Frame Capture (`XGetImage`) | 1920x1080 via UNIX domain socket | **7.99 ms** (p50 `7.85 ms`, p95 `8.32 ms`) | **125.2 FPS** | 48% |
 
 ---
