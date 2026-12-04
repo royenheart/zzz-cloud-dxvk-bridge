@@ -1,0 +1,17 @@
+build/
+dist/
+*.dll
+*.exe
+*.lib
+*.exp
+*.obj
+*.o
+*.pdb
+*.log
+*.png
+*.mp4
+*.h265
+.cache/
+.env
+*.Xauthority
+bridge_install.manifest
