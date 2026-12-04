@@ -75,10 +75,11 @@ The solution preserves a strict compliance boundary: **zero vendor-signed binari
 
 | Component | Specification |
 | --- | --- |
+| Target Client | Official Cloud ZZZ PC Client (`云·绝区零`, CN) **`3.4.0.6482`** (`ZenlessZoneZeroCloud_pc_3.4.exe`, `Zenless Zone Zero Cloud.exe` SHA-256 `7528c0a5cbd2b7e7…`) |
+| Media Engine / FFmpeg | `media_engine_receiver.dll` **`6.3.0.25`** (unmodified) · LGPL FFmpeg 7.0 (`avcodec-61.dll` SHA-256 `69706ba0588deb2e…`, `avutil-59.dll`) |
 | OS / Kernel | Linux x86_64 (Fedora / glibc) |
 | GPU | NVIDIA GeForce RTX 2060 (proprietary Vulkan ICD) |
 | Wine / DXVK | Portable Wine 11.23 amd64-wow64 · DXVK `v2.7.1-506-g3730b707` |
-| Media Stack | LGPL FFmpeg 7.0 (`avcodec-61.dll`, `avutil-59.dll`) |
 | Headless Display | `Xvfb :99 -noreset` `1920x1080x24` + RANDR `1920x1080_60.00` (`59.96 Hz`) |
 | Cross-Compiler | `ziglang` (`python-zig cc`, `x86_64-windows-gnu`) via `uvx` |
 

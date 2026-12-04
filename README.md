@@ -27,6 +27,22 @@ Cloud ZZZ (Wine 11 wow64, unmodified vendor binaries)
               └─► Returns refcounted AV_PIX_FMT_D3D11 AVFrames (optional lock-free FPS stats)
 ```
 
+## Tested Client & Stack Matrix
+
+Verified end-to-end (live 1080p HEVC stream + 5/5 GPU HLSL harness) against the following exact versions:
+
+| Component | Verified Version / Build | Notes |
+| --- | --- | --- |
+| Cloud ZZZ PC Client (`云·绝区零`, CN) | **`3.4.0.6482`** (`ZenlessZoneZeroCloud_pc_3.4.exe`) | `Zenless Zone Zero Cloud.exe` (`72,250,648` B, SHA-256 `7528c0a5cbd2b7e7…`) |
+| Cloud Media Engine Receiver | **`6.3.0.25`** (`media_engine_receiver.dll`) | Unmodified vendor-signed binary |
+| Bundled FFmpeg Decoder | **FFmpeg 7.0** (`avcodec-61.dll` / `avutil-59.dll`) | Original LGPL `avcodec-61.dll` (`3,722,240` B, SHA-256 `69706ba0588deb2e…`) |
+| Wine Runner | **Wine 11.23** (`wine-11.23-amd64-wow64`) | Isolated wow64 prefix (`pfx-wine11`) |
+| DXVK | **`v2.7.1-506-g3730b707`** (`x86_64-windows`) | Export ordinals `@18/@22/@23/@24` preserved |
+| Headless X11 Server | `Xvfb` (`-noreset`, `1920x1080x24`, `59.96 Hz` RANDR) | Paired with `DXVK_CONFIG="dxgi.forceRefreshRate = 60"` |
+| GPU / OS | NVIDIA GeForce RTX 2060 · Linux x86_64 | Proprietary Vulkan ICD (`lvp_icd` excluded) |
+
+> **Version compatibility note**: Newer Cloud ZZZ minor updates that continue shipping FFmpeg 7.0 (`avcodec-61.dll`) and DXVK 2.7.x-compatible D3D11VA probing should work out of the box. If a future client upgrades FFmpeg's soname (e.g. `avcodec-62.dll`), the pinned FFmpeg header tag and export forwarding table in `src/avcodec_bridge.c` will need updating.
+
 ## Key Verified Benchmarks (1920x1080 HEVC)
 
 Measured on Linux x86_64 with NVIDIA RTX 2060 (DXVK 2.7.1 / Vulkan) and Wine 11.23 wow64; full methodology and breakdown in [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md):
